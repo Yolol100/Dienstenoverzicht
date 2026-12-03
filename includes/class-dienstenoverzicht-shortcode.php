@@ -146,8 +146,8 @@ final class Dienstenoverzicht_Shortcode {
 	 * @param array<string,mixed> $options Plugin display options.
 	 */
 	private static function render_dienst_card( int $post_id, array $options ): void {
-		$basis        = get_post_meta( $post_id, '_basispakket_prijzen', true );
-		$uitgebreid  = get_post_meta( $post_id, '_uitgebreid_pakket_prijzen', true );
+		$basis        = $options['show_prices'] ? get_post_meta( $post_id, '_basispakket_prijzen', true ) : '';
+		$uitgebreid  = $options['show_prices'] ? get_post_meta( $post_id, '_uitgebreid_pakket_prijzen', true ) : '';
 		$samenvatting = get_post_meta( $post_id, '_samenvatting', true );
 		?>
 		<article class="dienst">
